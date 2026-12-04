@@ -318,7 +318,6 @@ function getRandomFloatingSprites() {
   }));
 }
 
-
 export function AppController() {
   const [party, setParty] = useState<PartyUpdate>(EMPTY_PARTY);
   const [pcStorage, setPcStorage] = useState<PcStorageUpdate>(EMPTY_PC_STORAGE);
@@ -2290,8 +2289,3 @@ export function AppController() {
     </main>
   );
 }
-
-
-
-
-
