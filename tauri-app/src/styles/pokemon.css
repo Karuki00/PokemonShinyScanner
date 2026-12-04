@@ -1,0 +1,431 @@
+/* Collection and Pokemon summary */
+.pokemon-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding-top: 8px;
+}
+.party-card {
+  min-height: 235px;
+  padding: 12px;
+  border-color: color-mix(in srgb, var(--pokemon-color) 42%, #244353);
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      circle at 50% 39%,
+      color-mix(in srgb, var(--pokemon-color) 24%, transparent),
+      transparent 50%
+    ),
+    linear-gradient(145deg, #102431, #0a1923);
+  box-shadow: inset 0 1px #ffffff0a;
+  backdrop-filter: none;
+}
+.party-card:hover {
+  border-color: color-mix(in srgb, var(--pokemon-color) 80%, #7fe5ee);
+  box-shadow: 0 12px 28px #020a124a;
+  transform: translateY(-3px);
+}
+.party-card.selected {
+  border: 1px solid #65d9e8;
+  box-shadow:
+    0 0 0 2px #65d9e822,
+    0 12px 30px #020a1255;
+  animation: none;
+}
+.party-card-slot {
+  align-self: flex-start;
+  margin: 0;
+  color: #6f91a2;
+  font-size: 15px;
+  letter-spacing: 1.4px;
+}
+.party-card-sprite {
+  width: 140px;
+  height: 136px;
+  margin: 0;
+  filter: drop-shadow(0 12px 14px #02081288);
+}
+.party-card-info {
+  padding: 12px 13px;
+  border-color: #234151;
+  border-radius: 11px;
+  background: #091923e8;
+}
+.party-card-name-row strong {
+  color: #e8f6fa;
+  font-size: 15px;
+}
+.party-card-meta {
+  color: #8ea9b6;
+  font-size: 15px;
+}
+.party-card-footer {
+  margin-top: 10px;
+  border-top-color: #1e3d4b;
+}
+.party-card-footer span {
+  color: #718d9c;
+  font-size: 15px;
+}
+.party-card-footer strong {
+  color: #a5dfe4;
+}
+.shiny-mark,
+.summary-shiny {
+  color: #ffda78;
+  filter: drop-shadow(0 0 7px #ffd87666);
+}
+.empty-party-card {
+  border-color: #244453;
+  background: linear-gradient(145deg, #0d202b, #0a1923);
+}
+.empty-party-art {
+  color: #3f7181;
+}
+
+.pokemon-detail-panel,
+.summary-panel {
+  border-color: #244858;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #102431, #0a1924);
+  box-shadow:
+    0 16px 42px #020a1255,
+    inset 0 1px #ffffff09;
+}
+.summary-panel {
+  padding: clamp(18px, 2.3vw, 30px);
+}
+.summary-profile {
+  gap: clamp(20px, 3vw, 42px);
+}
+.summary-art {
+  border-color: #31596a;
+  border-radius: 17px;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--pokemon-color) 38%, #153140),
+    #091923 72%
+  );
+}
+.summary-art::before {
+  border-color: #80e0e644;
+}
+.summary-identity h2 {
+  color: #effaff;
+}
+.summary-info-grid > div,
+.summary-iv-card,
+.summary-ev-section,
+.summary-technical {
+  border-color: #254858;
+  background: #0a1a25;
+}
+.summary-info-grid span,
+.summary-iv-header span,
+.summary-iv-header small {
+  color: #7896a6;
+}
+.summary-info-grid strong,
+.summary-iv-header strong {
+  color: #d9eef3;
+}
+.summary-iv-track {
+  background: #142b37;
+}
+.summary-iv-fill {
+  background: linear-gradient(90deg, #328cbb, #63d9cf);
+  box-shadow: 0 0 12px #3bb9c533;
+}
+.badge.valid {
+  border-color: #267a69;
+  color: #80e2bb;
+  background: #10332e;
+}
+.badge.invalid {
+  border-color: #754d48;
+  color: #e9aa9e;
+  background: #342321;
+}
+.summary-badge {
+  border-color: #315366;
+  color: #a9cbd7;
+  background: #102735;
+}
+.summary-technical summary {
+  color: #9ccbd8;
+}
+
+/* ORAS-inspired Super Training display */
+.ev-training-page {
+  display: grid;
+  gap: 17px;
+}
+.ev-training-page .page-heading {
+  margin-bottom: 1px;
+}
+.ev-party-picker {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+.ev-party-picker .party-card {
+  min-height: 170px;
+}
+.ev-party-picker .party-card-sprite {
+  width: 95px;
+  height: 91px;
+}
+.ev-training-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 15px;
+  align-items: start;
+}
+.ev-route-guide {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #285269;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0d202d, #091721);
+}
+.ev-route-guide-heading h3 { margin: 4px 0; color: #e4f5fa; }
+.ev-route-guide-heading p { margin: 0; color: #7794a1; font-size: 15px; line-height: 1.5; }
+.ev-route-select { display: grid; gap: 5px; color: #7897a6; font-size: 15px; font-weight: 700; letter-spacing: .7px; }
+.ev-route-select select { min-height: 36px; padding: 0 10px; border: 1px solid #2c5061; border-radius: 8px; color: #d9edf2; background: #091923; font-size: 15px; }
+.ev-route-pokemon-list { display: grid; gap: 7px; }
+.ev-route-pokemon { display: grid; gap: 3px; padding: 10px; border: 1px solid #234452; border-radius: 9px; color: #a9c0c5; background: #0b1b25; text-align: left; }
+.ev-route-pokemon:hover, .ev-route-pokemon.selected { border-color: #57c3d2; background: #102d3a; }
+.ev-route-pokemon strong { color: #d8f0f2; font-size: 15px; }
+.ev-route-pokemon span { color: #8ed6c0; font-size: 15px; }
+.ev-route-pokemon small { color: #7193a0; font-size: 15px; }
+.summary-ev-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(16px, 2.2vw, 25px);
+  border: 1px solid #285269;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #16485a55, transparent 55%),
+    linear-gradient(145deg, #0d202d, #091721);
+}
+.summary-ev-section::before {
+  position: absolute;
+  top: -85px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  border: 1px solid #57c3d21d;
+  content: "";
+  transform: rotate(30deg);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  pointer-events: none;
+}
+.summary-ev-section .summary-section-title {
+  position: relative;
+  z-index: 1;
+}
+.summary-ev-section .summary-section-title h3 {
+  color: #e4f5fa;
+}
+.summary-ev-section .summary-section-title > strong {
+  color: #a7f0da;
+  font-size: 20px;
+}
+.ev-available-points {
+  display: block;
+  margin-top: 4px;
+  color: #78a293;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.7px;
+  text-align: right;
+}
+.ev-progress-summary {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+  margin: 10px 0 15px;
+  padding: 13px;
+  border: 1px solid #234756;
+  border-radius: 12px;
+  background: #081923b8;
+}
+.ev-progress-summary > div:not(.ev-progress-track) span {
+  color: #7196a7;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.ev-progress-summary > div:not(.ev-progress-track) strong {
+  color: #c5e7ec;
+  font-size: 15px;
+}
+.ev-progress-track {
+  grid-column: 1 / -1;
+  height: 7px;
+  background: #183340;
+}
+.ev-progress-fill {
+  background: linear-gradient(90deg, #3197c2, #57d6bd);
+  box-shadow: 0 0 15px #3fbdb744;
+}
+.ev-progress-summary > small {
+  grid-column: 1 / -1;
+  color: #7794a1;
+  font-size: 15px;
+}
+.ev-stat-list {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.ev-stat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #234452;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #102733, #0b1b25);
+}
+.ev-stat-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.ev-stat-name > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+.ev-stat-name strong {
+  color: #d9eef2;
+  font-size: 15px;
+}
+.ev-stat-name small {
+  color: #638394;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+.ev-stat-hex {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 36px;
+  place-items: center;
+  color: var(--ev-color);
+  background: color-mix(in srgb, var(--ev-color) 20%, #0c202b);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  font-size: 21px;
+}
+.ev-stat-row label {
+  display: grid;
+  gap: 4px;
+  color: #698a99;
+  font-size: 15px;
+  letter-spacing: 0.8px;
+}
+.ev-stat-row label output {
+  min-width: 42px;
+  color: #dff4f3;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.ev-stat-row label input {
+  width: 61px;
+  min-height: 31px;
+  padding: 5px 7px;
+  border: 1px solid #315263;
+  border-radius: 7px;
+  color: #e0f1f4;
+  background: #081923;
+  font-size: 15px;
+}
+.ev-stat-row label input:focus {
+  border-color: var(--ev-color);
+}
+.ev-to-go {
+  color: #79988d;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ev-stat-meter {
+  grid-column: 1 / -1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #18323e;
+}
+.ev-stat-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ev-color);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ev-color) 55%, transparent);
+  transition: width 0.35s ease;
+}
+.ev-training-tip {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  color: #6c8c99;
+  font-size: 15px;
+  letter-spacing: 0.6px;
+}
+.ev-training-tip > span {
+  color: var(--ev-color);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.ev-training-tip strong {
+  display: inline-flex;
+  flex-direction: column;
+  color: #b8d2d5;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.ev-training-tip strong small {
+  color: #7193a0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ev-training-tip small {
+  color: #617d88;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.ev-stat-hp {
+  --ev-color: #ee6f7d;
+}
+.ev-stat-attack {
+  --ev-color: #ed985d;
+}
+.ev-stat-defense {
+  --ev-color: #eacb70;
+}
+.ev-stat-specialAttack {
+  --ev-color: #72b8ee;
+}
+.ev-stat-specialDefense {
+  --ev-color: #68d1a9;
+}
+.ev-stat-speed {
+  --ev-color: #bd8bea;
+}
+.ev-limit-note {
+  position: relative;
+  z-index: 1;
+  color: #6e8b99;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+

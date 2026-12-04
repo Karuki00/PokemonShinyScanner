@@ -12,6 +12,7 @@ pub enum Gen3Game {
     Sapphire,
     FireRed,
     LeafGreen,
+    Black2,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -28,6 +29,7 @@ impl Gen3Game {
             Self::Sapphire => "Pokémon Sapphire",
             Self::FireRed => "Pokémon FireRed",
             Self::LeafGreen => "Pokémon LeafGreen",
+            Self::Black2 => "Pokemon Black 2",
         }
     }
 
@@ -38,6 +40,7 @@ impl Gen3Game {
             "sapphire" => Ok(Self::Sapphire),
             "firered" => Ok(Self::FireRed),
             "leafgreen" => Ok(Self::LeafGreen),
+            "black2" => Ok(Self::Black2),
             other => Err(format!("Unknown Gen III game profile: {}", other)),
         }
     }
@@ -136,6 +139,9 @@ pub fn verified_profile(game: Gen3Game) -> Result<&'static Gen3MemoryProfile, St
         Gen3Game::Sapphire => Ok(&SAPPHIRE_PROFILE),
         Gen3Game::FireRed => Ok(&FIRERED_PROFILE),
         Gen3Game::LeafGreen => Ok(&LEAFGREEN_PROFILE),
+        Gen3Game::Black2 => {
+            Err("Black 2 uses the Gen V melonDS scanner, not a Gen III profile.".to_string())
+        }
     }
 }
 

@@ -11,6 +11,7 @@ pub mod games;
 pub mod scanner;
 
 use rusqlite::{Connection, params};
+use scanner::gen5_scanner::{detect_melonds, inspect_melonds_memory};
 use scanner::party_scanner::{
     ScannerState, press_emulator_a, send_emulator_key, send_emulator_turn,
     set_battle_ui_diagnostic, start_scanner, stop_scanner,
@@ -104,6 +105,8 @@ pub fn run() {
         builder
             .invoke_handler(tauri::generate_handler![
                 start_scanner,
+                detect_melonds,
+                inspect_melonds_memory,
                 stop_scanner,
                 press_emulator_a,
                 send_emulator_key,
@@ -118,6 +121,8 @@ pub fn run() {
         builder
             .invoke_handler(tauri::generate_handler![
                 start_scanner,
+                detect_melonds,
+                inspect_melonds_memory,
                 stop_scanner,
                 press_emulator_a,
                 send_emulator_key,

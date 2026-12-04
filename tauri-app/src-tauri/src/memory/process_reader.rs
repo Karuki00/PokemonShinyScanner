@@ -20,6 +20,53 @@ pub struct ModuleInfo {
     pub size: usize,
 }
 
+/// Enumerate every exact-name process match. This is intentionally separate
+/// from `find_process`, which remains the backwards-compatible first-match API.
+pub fn find_processes(executable_names: &[&str]) -> Result<Vec<ProcessInfo>, String> {
+    let snapshot = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
+    if snapshot == INVALID_HANDLE_VALUE {
+        return Err(format!(
+            "Failed to create process snapshot. Windows error: {}",
+            unsafe { GetLastError() }
+        ));
+    }
+
+    let mut matches = Vec::new();
+    let mut entry: PROCESSENTRY32W = unsafe { std::mem::zeroed() };
+    entry.dwSize = size_of::<PROCESSENTRY32W>() as u32;
+    let first_ok = unsafe { Process32FirstW(snapshot, &mut entry) } != 0;
+    if !first_ok {
+        unsafe { CloseHandle(snapshot) };
+        return Err(format!(
+            "Failed to enumerate processes. Windows error: {}",
+            unsafe { GetLastError() }
+        ));
+    }
+
+    loop {
+        let length = entry
+            .szExeFile
+            .iter()
+            .position(|&c| c == 0)
+            .unwrap_or(entry.szExeFile.len());
+        let executable = String::from_utf16_lossy(&entry.szExeFile[..length]);
+        if executable_names
+            .iter()
+            .any(|name| executable.eq_ignore_ascii_case(name))
+        {
+            matches.push(ProcessInfo {
+                pid: entry.th32ProcessID,
+                executable,
+            });
+        }
+        if unsafe { Process32NextW(snapshot, &mut entry) } == 0 {
+            break;
+        }
+    }
+    unsafe { CloseHandle(snapshot) };
+    Ok(matches)
+}
+
 // Find a running process by executable name.
 pub fn find_process(executable_name: &str) -> Result<Option<ProcessInfo>, String> {
     let snapshot = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };

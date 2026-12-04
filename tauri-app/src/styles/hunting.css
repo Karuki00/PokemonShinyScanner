@@ -1,0 +1,246 @@
+/* Shiny hunting summary/counter layout */
+.hunt-view-switcher {
+  display: inline-flex;
+  gap: 4px;
+  margin: 20px 0 14px;
+  padding: 4px;
+  border: 1px solid #2b4533;
+  border-radius: 9px;
+  background: #101c15;
+}
+
+.hunt-view-switcher button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #82998a;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hunt-view-switcher button.selected {
+  background: #2b7047;
+  color: #effff2;
+}
+
+.hunt-summary-shell {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 55px);
+  width: 100%;
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid #36513e;
+  border-radius: 15px;
+  background:
+    radial-gradient(ellipse at 12% 0%, #39714a55, transparent 62%),
+    linear-gradient(145deg, #17271e, #101a14);
+}
+
+.hunt-summary-details {
+  min-width: 0;
+  align-self: stretch;
+}
+
+/* Hunt pages use the full Pokemon detail panel as their single display. */
+.hunt-view-switcher,
+.hunt-summary-shell,
+.hunt-counter-panel {
+  display: none;
+}
+
+.hunt-full-summary {
+  margin-top: 22px;
+}
+
+.hunt-full-summary > .section-heading {
+  display: none;
+}
+
+.summary-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.summary-identity > .eyebrow {
+  display: none;
+}
+
+.reset-hunt-button {
+  order: -1;
+  padding: 7px 10px;
+  border: 1px solid #536d59;
+  border-radius: 7px;
+  background: #172a1d;
+  color: #c6e4cc;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  transition: 0.2s ease;
+}
+
+.reset-hunt-button:hover {
+  border-color: #93e6aa;
+  background: #245436;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.summary-counter-chip {
+  right: 11%;
+  bottom: 15%;
+  z-index: 4;
+}
+
+.manual-timing-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #285269;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #10232b, #0c171d);
+}
+
+.manual-timing-panel h3 {
+  margin: 4px 0;
+  color: #e4f5fa;
+}
+
+.manual-timing-panel p {
+  margin: 0;
+  color: #8aa5af;
+  line-height: 1.5;
+}
+
+.manual-timing-display {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.manual-timing-display strong {
+  color: #a7f0da;
+  font-size: clamp(30px, 5vw, 48px);
+  font-variant-numeric: tabular-nums;
+}
+
+.manual-timing-display span {
+  color: #82cbd5;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.manual-timing-actions,
+.manual-failure-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.manual-failure-controls label {
+  display: grid;
+  gap: 5px;
+  min-width: 220px;
+}
+
+.manual-failure-controls label span {
+  color: #7897a6;
+}
+
+.manual-failure-controls select {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid #2c5061;
+  border-radius: 8px;
+  color: #d9edf2;
+  background: #091923;
+}
+
+.manual-timing-summary {
+  color: #7897a6;
+}
+
+.sweet-scent-delay-control {
+  display: grid;
+  gap: 5px;
+  max-width: 280px;
+}
+
+.sweet-scent-delay-control > span {
+  color: #a8c2ca;
+}
+
+.sweet-scent-delay-control input {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #2c5061;
+  border-radius: 8px;
+  color: #d9edf2;
+  background: #091923;
+}
+
+.sweet-scent-delay-control small {
+  color: #7897a6;
+  line-height: 1.4;
+}
+
+.manual-failure-log {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  margin: 0;
+  padding: 0 0 0 26px;
+  overflow: auto;
+  color: #a8c2ca;
+}
+
+.manual-failure-log li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 10px;
+  border: 1px solid #203e4a;
+  border-radius: 7px;
+  background: #0b1b23;
+}
+
+.manual-failure-log li strong {
+  margin-left: auto;
+  color: #a7f0da;
+  font-variant-numeric: tabular-nums;
+}
+
+.manual-failure-log li small {
+  color: #7897a6;
+}
+
+.rng-sweep-panel {
+  margin-top: 14px;
+  border-color: #6a4d2d;
+  background: linear-gradient(145deg, #2a1c12, #17110c);
+}
+
+.rng-sweep-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+}
+
+.rng-sweep-controls select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #6d4c2c;
+  border-radius: 8px;
+  color: #f0dfc7;
+  background: #1b120b;
+  font-size: 15px;
+}
+
+

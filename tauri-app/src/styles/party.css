@@ -1,0 +1,386 @@
+/* ========================================
+   PAGE HEADINGS
+======================================== */
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: #6fc28b;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.page-heading h2 {
+  margin: 9px 0 8px;
+  font-size: clamp(27px, 4vw, 36px);
+  letter-spacing: -1px;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #91a69a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.primary-button,
+.secondary-button,
+.reset-button,
+.end-button {
+  min-height: 42px;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.primary-button {
+  background: #21824d;
+  color: white;
+  box-shadow: 0 5px 20px #21824d20;
+}
+
+.primary-button:hover {
+  background: #2c9b5d;
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  border-color: #36513e;
+  background: #19271e;
+  color: #b9cbbd;
+}
+
+.secondary-button:hover {
+  background: #22392a;
+}
+
+.reset-button {
+  border-color: #765b30;
+  background: #3b301d;
+  color: #f0c77a;
+}
+
+.reset-button:hover {
+  background: #514026;
+}
+
+.end-button {
+  border-color: #704040;
+  background: #3a2020;
+  color: #eaa1a1;
+}
+
+.end-button:hover {
+  background: #512929;
+}
+
+/* ========================================
+   DASHBOARD
+======================================== */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.overview-card {
+  padding: 20px;
+  border: 1px solid #263d30;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #17271e, #101b15);
+}
+
+.overview-card > span {
+  display: block;
+  color: #7e9b89;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.overview-card strong {
+  display: block;
+  margin: 12px 0 5px;
+  color: #e6f4e9;
+  font-size: 21px;
+}
+
+.overview-card small {
+  color: #81978a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dashboard-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dashboard-shortcuts button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 145px;
+  padding: 20px;
+  border: 1px solid #2a4433;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #192a20, #111c16);
+  color: #e8f1eb;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.dashboard-shortcuts button:hover {
+  border-color: #43835a;
+  transform: translateY(-2px);
+}
+
+.dashboard-shortcuts button > span {
+  color: #79ce96;
+  font-size: 23px;
+}
+
+.dashboard-shortcuts strong {
+  font-size: 15px;
+}
+
+.dashboard-shortcuts small {
+  color: #82998a;
+  font-size: 15px;
+}
+
+/* ========================================
+   PARTY CARDS
+======================================== */
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 2vw, 32px);
+  padding-top: 24px;
+}
+
+.party-card {
+  --pokemon-color: #789c78;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: clamp(190px, 17vw, 260px);
+  padding: 0 20px 18px;
+  border: 1px solid color-mix(in srgb, var(--pokemon-color) 55%, #293b30);
+  border-radius: 15px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--pokemon-color) 42%, #17231c),
+    color-mix(in srgb, var(--pokemon-color) 20%, #101b15)
+  );
+  color: #f0f6f0;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button.party-card {
+  width: 100%;
+}
+
+.party-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--pokemon-color) 85%, white);
+}
+
+.party-card.selected {
+  border: 2px solid #63c987;
+  box-shadow:
+    0 0 0 3px #63c98718,
+    0 10px 30px #0003;
+  animation: card-focus 1.8s ease-in-out infinite;
+}
+
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-select {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scanner-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 #5be58a00;
+  }
+  50% {
+    box-shadow: 0 0 18px #5be58a30;
+  }
+}
+
+@keyframes card-focus {
+  0%,
+  100% {
+    box-shadow: 0 0 0 #7df2a000;
+  }
+  50% {
+    box-shadow: 0 0 24px #7df2a022;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.party-card-slot {
+  align-self: flex-start;
+  margin-top: 12px;
+  color: #d3e1d4;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  opacity: 0.8;
+}
+
+.party-card-sprite {
+  position: relative;
+  z-index: 1;
+  width: clamp(125px, 12vw, 180px);
+  height: clamp(125px, 12vw, 180px);
+  margin-top: -12px;
+  margin-bottom: -12px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 5px #0003);
+  pointer-events: none;
+}
+
+.party-card-info {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #ffffff1a;
+  border-radius: 10px;
+  background: #0e1912a8;
+}
+
+.party-card-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.party-card-name-row strong,
+.party-card-info > strong {
+  font-size: 15px;
+}
+
+.shiny-mark {
+  color: #ffd875;
+  font-size: 17px;
+}
+
+.party-card-meta {
+  display: block;
+  margin-top: 5px;
+  color: #b6c7b9;
+  font-size: 15px;
+}
+
+.party-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid #ffffff20;
+}
+
+.party-card-footer span {
+  color: #9aafa0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.party-card-footer strong {
+  font-size: 15px;
+  color: #d7f1dd;
+}
+
+.empty-party-card {
+  justify-content: flex-start;
+  border: 1px dashed #385040;
+  background: #152219;
+}
+
+.empty-party-art {
+  height: 125px;
+  display: grid;
+  place-items: center;
+  color: #6b8874;
+  font-size: 37px;
+}
+
+.empty-party-card .party-card-info {
+  background: #0e191280;
+}
+
+.sprite-placeholder {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #d1e0d4;
+  background: #0e191244;
+  font-size: 30px;
+}
+
+

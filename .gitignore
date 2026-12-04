@@ -53,3 +53,7 @@ htmlcov/
 
 # Private local project milestones
 MILESTONES.md
+
+# Local design and research notes
+/tauri-app/POKEMON_UI_REDESIGN_NOTES.md
+/tauri-app/WILD_SHINY_HUNT_RNG_RESEARCH.md

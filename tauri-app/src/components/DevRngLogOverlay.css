@@ -1,0 +1,125 @@
+.dev-rng-log {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  z-index: 30;
+  display: grid;
+  width: min(300px, calc(100vw - 36px));
+  max-height: 50vh;
+  overflow: hidden;
+  border: 1px solid #3a6d78;
+  border-radius: 12px;
+  background: rgba(7, 18, 24, 0.96);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), 0 0 18px rgba(80, 214, 205, 0.12);
+  backdrop-filter: blur(8px);
+  transform: translateY(-50%);
+}
+
+.dev-rng-log.minimized {
+  width: 40px;
+  height: 40px;
+  max-height: 40px;
+  border-radius: 9px;
+}
+
+.dev-rng-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-bottom: 1px solid #21424d;
+  background: #0d2831;
+}
+
+.dev-rng-log-title {
+  display: block;
+  color: #a7f0da;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.dev-rng-log-header small {
+  color: #7897a6;
+}
+
+.dev-rng-log-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.dev-rng-log-actions button,
+.dev-rng-log-expand {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 3px 7px;
+  border: 1px solid #37616b;
+  border-radius: 6px;
+  color: #c9edf0;
+  background: #102f38;
+  cursor: pointer;
+}
+
+.dev-rng-log-actions button:hover,
+.dev-rng-log-expand:hover {
+  border-color: #8de8dd;
+  color: #fff;
+}
+
+.dev-rng-log-expand {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 0;
+  font-size: 20px;
+}
+
+.dev-rng-log-messages {
+  display: grid;
+  gap: 7px;
+  max-height: calc(50vh - 70px);
+  padding: 9px;
+  overflow-y: auto;
+}
+
+.dev-rng-log-entry {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 7px;
+  padding: 6px 7px;
+  border-left: 3px solid #47747e;
+  border-radius: 5px;
+  background: #0d2028;
+}
+
+.dev-rng-log-entry time {
+  color: #6e9aa4;
+  font-variant-numeric: tabular-nums;
+}
+
+.dev-rng-log-entry strong,
+.dev-rng-log-entry small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.dev-rng-log-entry strong {
+  color: #d6f3f2;
+}
+
+.dev-rng-log-entry small {
+  margin-top: 2px;
+  color: #89aeb5;
+}
+
+.dev-rng-log-entry.kind-reset { border-left-color: #eea35d; }
+.dev-rng-log-entry.kind-encounter { border-left-color: #8cdd9e; }
+.dev-rng-log-entry.kind-timer { border-left-color: #75c6eb; }
+.dev-rng-log-entry.kind-input { border-left-color: #d995e8; }
+
+.dev-rng-log-empty {
+  margin: 0;
+  color: #7897a6;
+  line-height: 1.45;
+}

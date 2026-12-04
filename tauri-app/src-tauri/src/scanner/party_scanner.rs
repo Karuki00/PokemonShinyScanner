@@ -14,7 +14,7 @@ use tauri::{AppHandle, Emitter, State};
 use windows_sys::Win32::{
     UI::Input::KeyboardAndMouse::{
         GetAsyncKeyState, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, VK_CONTROL,
-        VK_DOWN, VK_LEFT, VK_RIGHT, VK_UP,
+        VK_DOWN, VK_LEFT, VK_RETURN, VK_RIGHT, VK_UP,
     },
     UI::WindowsAndMessaging::{
         EnumWindows, GetForegroundWindow, GetWindowThreadProcessId, IsIconic, IsWindowVisible,
@@ -107,16 +107,6 @@ static EMERALD_CAPTURE_TRACE_COUNT: std::sync::atomic::AtomicU8 =
     std::sync::atomic::AtomicU8::new(0);
 static EMERALD_CAPTURE_CONFIRMED_LATCHED: AtomicBool = AtomicBool::new(false);
 
-fn arrow_key(key: u16) -> Option<EnigoKey> {
-    match key {
-        VK_LEFT => Some(EnigoKey::LeftArrow),
-        VK_RIGHT => Some(EnigoKey::RightArrow),
-        VK_UP => Some(EnigoKey::UpArrow),
-        VK_DOWN => Some(EnigoKey::DownArrow),
-        _ => None,
-    }
-}
-
 struct WindowSearch {
     pid: u32,
     window: windows_sys::Win32::Foundation::HWND,
@@ -172,6 +162,7 @@ fn send_vba_key_with_turn_tap(
                 let key_mask = match key {
                     VBA_A_KEY => 0x0001u16,
                     VBA_B_KEY => 0x0002u16,
+                    VK_RETURN => 0x0008u16,
                     VK_LEFT => 0x0020u16,
                     VK_RIGHT => 0x0010u16,
                     VK_UP => 0x0040u16,
@@ -197,16 +188,16 @@ fn send_vba_key_with_turn_tap(
     } else {
         None
     };
-    let arrow = arrow_key(key);
-    let mut enigo = if arrow.is_some() {
-        Some(
-            Enigo::new(&Settings::default())
-                .map_err(|error| format!("Could not initialize Enigo keyboard input: {error}"))?,
-        )
-    } else {
-        None
+    let arrow_key = match key {
+        VK_LEFT => Some(EnigoKey::LeftArrow),
+        VK_RIGHT => Some(EnigoKey::RightArrow),
+        VK_UP => Some(EnigoKey::UpArrow),
+        VK_DOWN => Some(EnigoKey::DownArrow),
+        _ => None,
     };
-
+    let mut enigo = if arrow_key.is_some() {
+        Some(Enigo::new(&Settings::default()).map_err(|error| format!("Could not initialize Enigo keyboard input: {error}"))?)
+    } else { None };
     let mut game_acknowledged = false;
     unsafe {
         if GetForegroundWindow() != window {
@@ -265,10 +256,8 @@ fn send_vba_key_with_turn_tap(
         if control && send_input(1, &control_down, size_of::<INPUT>() as i32) != 1 {
             return Err("Windows did not accept Ctrl for the VBA soft reset.".to_string());
         }
-        if let (Some(enigo), Some(arrow)) = (enigo.as_mut(), arrow) {
-            enigo
-                .key(arrow, EnigoDirection::Press)
-                .map_err(|error| format!("Enigo could not press the VBA arrow key: {error}"))?;
+        if let (Some(enigo), Some(arrow)) = (enigo.as_mut(), arrow_key) {
+            enigo.key(arrow, EnigoDirection::Press).map_err(|error| format!("Enigo could not press horizontal arrow: {error}"))?;
         } else if send_input(1, &key_down, size_of::<INPUT>() as i32) != 1 {
             return Err(format!("Windows did not accept the VBA key press ({key})."));
         }
@@ -287,7 +276,7 @@ fn send_vba_key_with_turn_tap(
             }
         } else {
             thread::sleep(Duration::from_millis(if turn_tap {
-                8
+                60
             } else if key == VBA_A_KEY {
                 100
             } else {
@@ -303,10 +292,8 @@ fn send_vba_key_with_turn_tap(
         } else {
             35
         }));
-        if let (Some(enigo), Some(arrow)) = (enigo.as_mut(), arrow) {
-            enigo
-                .key(arrow, EnigoDirection::Release)
-                .map_err(|error| format!("Enigo could not release the VBA arrow key: {error}"))?;
+        if let (Some(enigo), Some(arrow)) = (enigo.as_mut(), arrow_key) {
+            enigo.key(arrow, EnigoDirection::Release).map_err(|error| format!("Enigo could not release horizontal arrow: {error}"))?;
         } else if send_input(1, &key_up, size_of::<INPUT>() as i32) != 1 {
             return Err(format!(
                 "Windows did not accept the VBA key release ({key})."
@@ -346,6 +333,7 @@ pub fn send_emulator_key(
     let (virtual_key, control, label) = match key.as_str() {
         "a" => (VBA_A_KEY, false, "A"),
         "b" => (VBA_B_KEY, false, "B"),
+        "start" => (VK_RETURN, false, "Start / Enter"),
         "left" => (VK_LEFT, false, "Left arrow"),
         "right" => (VK_RIGHT, false, "Right arrow"),
         "up" => (VK_UP, false, "Up arrow"),
@@ -447,6 +435,19 @@ pub struct ScannedPokemon {
     pub checksum_valid: bool,
     pub ivs: PokemonIvs,
     pub evs: PokemonEvs,
+    pub level: Option<u8>,
+    pub stats: Option<PokemonStats>,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct PokemonStats {
+    pub hp: u16,
+    pub attack: u16,
+    pub defense: u16,
+    pub speed: u16,
+    pub special_attack: u16,
+    pub special_defense: u16,
 }
 
 #[derive(Debug, Clone, Serialize, PartialEq)]
@@ -816,6 +817,9 @@ fn resolve_pc_storage_address(
                 .ok_or_else(|| {
                     format!("FireRed/LeafGreen storage pointer is invalid: 0x{pointer:08X}")
                 })?
+        }
+        Gen3Game::Black2 => {
+            return Err("PC storage is not implemented for Black 2 yet.".to_string());
         }
     };
 
@@ -1331,6 +1335,14 @@ impl ScannerState {
             return Ok(());
         }
 
+        if game == Gen3Game::Black2 {
+            self.running.store(true, Ordering::SeqCst);
+            let running = Arc::clone(&self.running);
+            let handle = crate::scanner::gen5_scanner::spawn(app, running);
+            *worker = Some(handle);
+            return Ok(());
+        }
+
         self.running.store(true, Ordering::SeqCst);
         let profile = verified_profile(game)?;
 
@@ -1540,6 +1552,15 @@ fn to_scanned_pokemon(decoded: PokemonData, party_slot: u8) -> ScannedPokemon {
             special_attack: decoded.evs.special_attack,
             special_defense: decoded.evs.special_defense,
         },
+        level: decoded.level,
+        stats: decoded.stats.map(|stats| PokemonStats {
+            hp: stats.hp,
+            attack: stats.attack,
+            defense: stats.defense,
+            speed: stats.speed,
+            special_attack: stats.special_attack,
+            special_defense: stats.special_defense,
+        }),
     }
 }
 

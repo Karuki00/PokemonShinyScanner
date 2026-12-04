@@ -19,6 +19,16 @@ pub struct Evs {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PokemonStats {
+    pub hp: u16,
+    pub attack: u16,
+    pub defense: u16,
+    pub speed: u16,
+    pub special_attack: u16,
+    pub special_defense: u16,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PokemonData {
     pub pid: u32,
     pub otid: u32,
@@ -38,6 +48,8 @@ pub struct PokemonData {
 
     pub ivs: Ivs,
     pub evs: Evs,
+    pub level: Option<u8>,
+    pub stats: Option<PokemonStats>,
 }
 
 // Generation III substructure permutations.
@@ -214,6 +226,25 @@ pub fn decode_pokemon(data: &[u8]) -> Result<PokemonData, String> {
     // Return decoded Pokémon
     // --------------------------------------------------------
 
+    // Party-only dynamic data follows the encrypted 80-byte core. Wild
+    // Pokémon are copied into this layout for battle, so these values are
+    // available before the Pokémon is captured.
+    let (level, stats) = if data.len() >= 100 {
+        (
+            Some(data[84]),
+            Some(PokemonStats {
+                hp: read_u16(data, 88),
+                attack: read_u16(data, 90),
+                defense: read_u16(data, 92),
+                speed: read_u16(data, 94),
+                special_attack: read_u16(data, 96),
+                special_defense: read_u16(data, 98),
+            }),
+        )
+    } else {
+        (None, None)
+    };
+
     Ok(PokemonData {
         pid,
         otid,
@@ -229,6 +260,8 @@ pub fn decode_pokemon(data: &[u8]) -> Result<PokemonData, String> {
         calculated_checksum,
         ivs,
         evs,
+        level,
+        stats,
     })
 }
 

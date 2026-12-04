@@ -3,6 +3,7 @@ use std::ffi::c_void;
 use windows_sys::Win32::Foundation::{CloseHandle, GetLastError, HANDLE};
 
 use windows_sys::Win32::System::Diagnostics::Debug::ReadProcessMemory;
+use windows_sys::Win32::System::Memory::{MEMORY_BASIC_INFORMATION, VirtualQueryEx};
 
 use windows_sys::Win32::System::Threading::{
     OpenProcess, PROCESS_QUERY_INFORMATION, PROCESS_VM_READ,
@@ -11,6 +12,14 @@ use windows_sys::Win32::System::Threading::{
 /// Represents an open handle to another process.
 pub struct ProcessMemory {
     handle: HANDLE,
+}
+
+#[derive(Debug, Clone)]
+pub struct ProcessMemoryRegion {
+    pub base_address: usize,
+    pub size: usize,
+    pub committed: bool,
+    pub readable: bool,
 }
 
 impl ProcessMemory {
@@ -68,6 +77,53 @@ impl ProcessMemory {
         }
 
         Ok(buffer)
+    }
+
+    pub fn readable_regions(&self) -> Vec<(usize, usize)> {
+        self.regions()
+            .into_iter()
+            .filter(|region| region.committed && region.readable)
+            .map(|region| (region.base_address, region.size))
+            .collect()
+    }
+
+    pub fn regions(&self) -> Vec<ProcessMemoryRegion> {
+        let mut regions = Vec::new();
+        let mut address = 0usize;
+        loop {
+            let mut info: MEMORY_BASIC_INFORMATION = unsafe { std::mem::zeroed() };
+            let result = unsafe {
+                VirtualQueryEx(
+                    self.handle,
+                    address as *const _,
+                    &mut info,
+                    std::mem::size_of::<MEMORY_BASIC_INFORMATION>(),
+                )
+            };
+            if result == 0 {
+                break;
+            }
+            let base = info.BaseAddress as usize;
+            let size = info.RegionSize;
+            if size > 0 {
+                regions.push(ProcessMemoryRegion {
+                    base_address: base,
+                    size,
+                    committed: info.State == 0x1000,
+                    readable: info.State == 0x1000
+                        && info.Protect & 0x01 == 0
+                        && info.Protect & 0x100 == 0,
+                });
+            }
+            let Some(next) = base.checked_add(size) else {
+                break;
+            };
+            if next <= address {
+                break;
+            }
+            address = next;
+        }
+        regions
     }
 }
 

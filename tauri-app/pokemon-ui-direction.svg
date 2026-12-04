@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580" role="img" aria-labelledby="title description">
+  <title id="title">Original Pokémon Scanner UI direction sketch</title>
+  <desc id="description">An original concept sketch showing a Pokédex-style shell, character-focused party area, feature navigation, and readable Pokémon data panels. This is not a screenshot of the ArtStation reference.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#122b4a"/>
+      <stop offset="1" stop-color="#151a38"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e3d8e"/>
+      <stop offset="0.52" stop-color="#d94873"/>
+      <stop offset="1" stop-color="#ef9b55"/>
+    </linearGradient>
+    <linearGradient id="selected" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#244b72"/>
+      <stop offset="1" stop-color="#234267"/>
+    </linearGradient>
+  </defs>
+  <rect width="1040" height="580" rx="28" fill="#080f20"/>
+  <rect x="14" y="14" width="1012" height="552" rx="22" fill="url(#background)" stroke="#4b769a" stroke-width="2"/>
+
+  <rect x="30" y="30" width="980" height="62" rx="15" fill="#0c1d32" stroke="#315477"/>
+  <circle cx="61" cy="61" r="20" fill="#e95775"/>
+  <circle cx="61" cy="61" r="9" fill="#ffd46a"/>
+  <text x="94" y="57" fill="#f3f5ff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" letter-spacing="2">POKÉDEX SCANNER</text>
+  <text x="94" y="77" fill="#8fa9c8" font-family="Segoe UI, sans-serif" font-size="11" letter-spacing="1.5">TRAINER CONSOLE · HOENN</text>
+  <rect x="805" y="45" width="184" height="31" rx="15" fill="#153d3c" stroke="#4ccba3"/>
+  <circle cx="824" cy="60" r="5" fill="#69e1af"/>
+  <text x="839" y="64" fill="#baf4db" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1">SCANNER CONNECTED</text>
+
+  <rect x="30" y="108" width="194" height="434" rx="18" fill="#0c1d32" stroke="#315477"/>
+  <text x="52" y="140" fill="#7fa3c5" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="2">FIELD MENU</text>
+  <rect x="44" y="156" width="166" height="51" rx="13" fill="url(#selected)" stroke="#77d7e9" stroke-width="2"/>
+  <rect x="57" y="168" width="27" height="27" rx="8" fill="#e95775"/>
+  <text x="65" y="187" fill="#fff5e8" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800">✦</text>
+  <text x="96" y="188" fill="#f3f7ff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Pokémon Party</text>
+  <g font-family="Segoe UI, sans-serif" font-size="13" fill="#a9bfd5">
+    <rect x="57" y="225" width="27" height="27" rx="8" fill="#295d8b"/><text x="65" y="244" fill="#d8efff" font-size="15">◇</text><text x="96" y="244">Pokédex</text>
+    <rect x="57" y="272" width="27" height="27" rx="8" fill="#a34a62"/><text x="64" y="291" fill="#fff0e8" font-size="14">⌖</text><text x="96" y="291">Wild Hunt</text>
+    <rect x="57" y="319" width="27" height="27" rx="8" fill="#338673"/><text x="64" y="338" fill="#e4fff3" font-size="14">⬡</text><text x="96" y="338">EV Training</text>
+    <rect x="57" y="366" width="27" height="27" rx="8" fill="#a57939"/><text x="64" y="385" fill="#fff3d4" font-size="14">⚙</text><text x="96" y="385">Settings</text>
+  </g>
+  <line x1="50" y1="420" x2="204" y2="420" stroke="#294766"/>
+  <text x="52" y="448" fill="#7998b7" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">PARTY STATUS</text>
+  <text x="52" y="472" fill="#e2edf9" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">03 / 06 detected</text>
+  <text x="52" y="497" fill="#87a5c1" font-family="Segoe UI, sans-serif" font-size="11">Read-only memory scan</text>
+  <circle cx="57" cy="520" r="5" fill="#69e1af"/>
+  <text x="70" y="524" fill="#a9c5d5" font-family="Segoe UI, sans-serif" font-size="10">LIVE CONNECTION</text>
+
+  <rect x="242" y="108" width="520" height="434" rx="18" fill="#102743" stroke="#315477"/>
+  <text x="267" y="143" fill="#77d7e9" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="2">TRAINER'S TEAM</text>
+  <text x="267" y="176" fill="#f4f3ff" font-family="Segoe UI, sans-serif" font-size="27" font-weight="800">Pokémon Party</text>
+  <text x="267" y="198" fill="#91acc5" font-family="Segoe UI, sans-serif" font-size="12">Choose a teammate to inspect its verified data.</text>
+
+  <rect x="262" y="220" width="480" height="173" rx="16" fill="url(#hero)" stroke="#ffca88" stroke-width="2"/>
+  <circle cx="495" cy="302" r="67" fill="#ffffff15" stroke="#ffe8be77" stroke-width="2"/>
+  <circle cx="495" cy="302" r="48" fill="#ffffff12" stroke="#fff2d866"/>
+  <path d="M470 314c8-23 42-32 58-10 5 7 6 16 4 25-18 17-44 17-62 0-3-5-3-10 0-15z" fill="#f7dc9a" opacity=".92"/>
+  <circle cx="484" cy="298" r="5" fill="#262b4c"/><circle cx="508" cy="298" r="5" fill="#262b4c"/>
+  <path d="M487 318q8 7 16 0" fill="none" stroke="#553753" stroke-width="3" stroke-linecap="round"/>
+  <text x="285" y="246" fill="#fff2d8" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">SLOT 01 · SELECTED</text>
+  <rect x="648" y="239" width="72" height="23" rx="11" fill="#183c45" stroke="#78e0d0"/>
+  <text x="664" y="255" fill="#c7fff0" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" letter-spacing="1">VERIFIED</text>
+  <text x="495" y="373" text-anchor="middle" fill="#fff8e9" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800" letter-spacing="1">FEATURED PARTNER</text>
+
+  <g>
+    <rect x="262" y="407" width="73" height="91" rx="12" fill="#19344d" stroke="#ef9b55" stroke-width="2"/>
+    <rect x="343" y="407" width="73" height="91" rx="12" fill="#19344d" stroke="#3c789d"/>
+    <rect x="424" y="407" width="73" height="91" rx="12" fill="#19344d" stroke="#3c789d"/>
+    <rect x="505" y="407" width="73" height="91" rx="12" fill="#132a40" stroke="#38516b" stroke-dasharray="4 4"/>
+    <rect x="586" y="407" width="73" height="91" rx="12" fill="#132a40" stroke="#38516b" stroke-dasharray="4 4"/>
+    <rect x="667" y="407" width="73" height="91" rx="12" fill="#132a40" stroke="#38516b" stroke-dasharray="4 4"/>
+    <g fill="#e9f4ff" font-family="Segoe UI, sans-serif" text-anchor="middle">
+      <circle cx="298" cy="442" r="19" fill="#e95775"/><text x="298" y="448" font-size="15" font-weight="800">01</text>
+      <circle cx="379" cy="442" r="19" fill="#338b9a"/><text x="379" y="448" font-size="15" font-weight="800">02</text>
+      <circle cx="460" cy="442" r="19" fill="#5579ad"/><text x="460" y="448" font-size="15" font-weight="800">03</text>
+      <text x="541" y="450" fill="#64809a" font-size="20">＋</text>
+      <text x="622" y="450" fill="#64809a" font-size="20">＋</text>
+      <text x="703" y="450" fill="#64809a" font-size="20">＋</text>
+      <text x="298" y="482" fill="#ffe5ba" font-size="9" font-weight="700">TREECKO</text>
+      <text x="379" y="482" fill="#c4d7e9" font-size="9" font-weight="700">PARTNER</text>
+      <text x="460" y="482" fill="#c4d7e9" font-size="9" font-weight="700">PARTNER</text>
+      <text x="541" y="482" fill="#7189a0" font-size="9">EMPTY</text>
+      <text x="622" y="482" fill="#7189a0" font-size="9">EMPTY</text>
+      <text x="703" y="482" fill="#7189a0" font-size="9">EMPTY</text>
+    </g>
+  </g>
+
+  <rect x="780" y="108" width="230" height="434" rx="18" fill="#0c1d32" stroke="#315477"/>
+  <text x="803" y="143" fill="#7fa3c5" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="1.7">POKÉDEX ENTRY</text>
+  <text x="803" y="179" fill="#f2f5ff" font-family="Segoe UI, sans-serif" font-size="21" font-weight="800">Treecko</text>
+  <text x="803" y="201" fill="#89a8c6" font-family="Segoe UI, sans-serif" font-size="11">#252 · GRASS</text>
+  <rect x="803" y="220" width="77" height="25" rx="12" fill="#183c45" stroke="#78e0d0"/>
+  <text x="818" y="237" fill="#c7fff0" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700">DATA OK</text>
+  <text x="803" y="277" fill="#7898b7" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">IV TOTAL</text>
+  <text x="803" y="304" fill="#f2f5ff" font-family="Segoe UI, sans-serif" font-size="23" font-weight="800">142<tspan fill="#7d9bb5" font-size="13"> / 186</tspan></text>
+  <line x1="803" y1="322" x2="986" y2="322" stroke="#294766"/>
+  <g font-family="Segoe UI, sans-serif" font-size="10">
+    <text x="803" y="349" fill="#9db4ca">HP</text><rect x="844" y="341" width="104" height="7" rx="3" fill="#1b3148"/><rect x="844" y="341" width="77" height="7" rx="3" fill="#e96a79"/>
+    <text x="803" y="374" fill="#9db4ca">ATK</text><rect x="844" y="366" width="104" height="7" rx="3" fill="#1b3148"/><rect x="844" y="366" width="90" height="7" rx="3" fill="#f1ae61"/>
+    <text x="803" y="399" fill="#9db4ca">DEF</text><rect x="844" y="391" width="104" height="7" rx="3" fill="#1b3148"/><rect x="844" y="391" width="61" height="7" rx="3" fill="#6ec7a5"/>
+  </g>
+  <rect x="803" y="426" width="183" height="74" rx="12" fill="#142d43" stroke="#294766"/>
+  <text x="819" y="450" fill="#e6c980" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" letter-spacing="1">CONTEXTUAL ACTION</text>
+  <text x="819" y="472" fill="#d5e5f4" font-family="Segoe UI, sans-serif" font-size="11">View full Pokémon details</text>
+  <text x="819" y="489" fill="#819bb3" font-family="Segoe UI, sans-serif" font-size="9">A SELECT · B BACK</text>
+
+  <text x="38" y="559" fill="#6688a6" font-family="Segoe UI, sans-serif" font-size="9" letter-spacing="1.1">ORIGINAL UI DIRECTION SKETCH · VISUAL STRUCTURE ONLY · NOT THE ARTSTATION SCREENSHOT</text>
+</svg>

@@ -1,0 +1,2 @@
+/* Pokémon cards and sprite rendering live with their components. */
+.sprite-placeholder { display: grid; place-items: center; }

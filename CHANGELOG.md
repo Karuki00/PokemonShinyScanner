@@ -1,5 +1,31 @@
 # Changelog
 
+## Pokémon Shiny Scanner v0.4.0 — Unova Support and Pokémon UI Refresh
+
+### Game Support and Hunting
+
+- Adds live Pokémon Black 2 party scanning through melonDS for the supported US ROM profile, with bundled Generation V species data and sprites for offline use.
+- Adds automatic Black 2 starter reset counting from the party-clear transition and slot 1, without sending emulator input or resets.
+- Adds game-profile feature gating so unsupported PC storage, EV training, wild hunting, and automatic hunt tools are hidden.
+- Adds a persisted HIGHEST IV value for Wild Hunt, validated against encounter data, retained across pause/resume, reset with the hunt counter, and frozen after a shiny or perfect-IV encounter.
+- Keeps the LOWEST SV tracker and hunt counter behavior, and preserves the selected Pokémon summary tab as new hunt data arrives.
+- Leaves automatic shiny capture and in-game saving inactive. Future capture support must verify a successful catch and save before reporting completion.
+
+### Pokémon UI and EV Training
+
+- Replaces the persistent sidebar with a Dashboard feature menu and keeps scanner/game controls in the top bar.
+- Redesigns Pokémon Party around a featured team member and rearranges Pokémon details into sprite-persistent information tabs.
+- Frames Trainer Data consistently with the IV and Battle Stats panels.
+- Reworks EV Training into six selectable stats with per-stat gained/goal values and focused route recommendations.
+- Preserves per-Pokémon EV goals across evolution with a confirmation prompt when migrating legacy goals.
+
+### Frontend Organization
+
+- Extracts reusable Pokémon display and first-launch components, shared Pokémon helpers, and focused feature-page components.
+- Splits the global stylesheet into ordered feature/style modules while keeping scanner state and navigation in the application controller.
+
+---
+
 ## Pokemon Shiny Scanner v0.3.4
 
 ### Sticky Footer Release
